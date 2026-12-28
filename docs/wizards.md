@@ -124,10 +124,14 @@ not for values that set how the module is built, such as a PLL's.
 
 Offer `port` only for a number that a design may want to change while it
 runs, such as the Random Number Wizard's seed (the first to have it; the
-user's idea, 2026-12-27), never for one that sets the hardware's size, such
+user's idea, 2026-12-27), the Counter's modulus, the Clock Divider's divisor
+or the DDS's frequency, never for one that sets the hardware's size, such
 as a FIFO's depth. The port has the number's ID as its name (`seed`), next
-to the parameter's (`SEED`), and the module's description says when it's
-read. As with a required parameter, no result or warning comes from its
+to the parameter's (`SEED`), unless it's in another unit: the DDS's `step`,
+since a frequency in Hz would need a multiplier. The module's description
+says when it's read, what the values out of its range do, and any formula it
+needs. A port as wide as the largest number wanted has a field for its bits,
+shown for `port` only (`divisor_bits`). As with a required parameter, no result or warning comes from its
 value. A port takes logic that a constant doesn't, so with the other modes
 the script leaves that logic out.
 
@@ -242,6 +246,15 @@ user's request); points marked (Claude's) were added to them.
   input. The name of a Wizard says what it makes, and clients leave out
   the word Wizard where it goes without saying, such as in a menu of
   Wizards.
+- A number that may be a parameter or a port has one name everywhere (the
+  user's rule, 2026-12-27): its label (Modulus), its parameter (`MODULUS`)
+  and its port (`modulus`), so people find in the code what they saw in
+  the form. The label may say more (SCK frequency, `SCK_HZ`), and the
+  parameter ends with its unit where it has one. Another name needs a
+  really good reason, such as another meaning: the DDS's Frequency is a
+  phase step as a port, `step`, not a frequency. The checker enforces it,
+  with such exceptions listed there. Names already in people's code stay,
+  so it's the label that changes.
 - Every choice that changes the code is a field people see, with a
   sensible default: no hidden choice made for them, and never one made
   from a net's name. A default may come from the board (`defaults()`),
